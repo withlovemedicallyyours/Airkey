@@ -15,6 +15,17 @@ jobs:
         run: |
           unzip -o AirKey-Batch-1.zip
           unzip -o AirKey-Batch-2.zip
+      - name: Fix Poké Pastel theme names
+        run: |
+          python3 -c '
+          p = "app/src/main/java/com/airkey/btkeyboard/KeyboardThemes.kt"
+          s = open(p).read()
+          s = s.replace("soundProfile = SoundProfile.THOCK,", "switchLabel = \"Creamy Thock\",\n            soundProfile = \"thock\",")
+          s = s.replace("deckBg = Color.parseColor(\"#1C1D20\"),", "rootBg = Color.parseColor(\"#1C1D20\"),")
+          s = s.replace("            headerBg = Color.parseColor(\"#26282C\"),\n            headerText = Color.parseColor(\"#FEF3C7\"),\n", "")
+          s = s.replace("accentBanner =", "deckBanner =")
+          open(p, "w").write(s)
+          '
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
