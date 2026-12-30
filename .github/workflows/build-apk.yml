@@ -11,6 +11,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      - name: Unzip project files
+        run: |
+          unzip -o AirKey-Batch-1.zip
+          unzip -o AirKey-Batch-2.zip
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
